@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me Amas? - El Reto</title>
+    <!-- 1. Carga de Tailwind CSS (para estilos de utilidad) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 2. Enlace a nuestro archivo de estilos CSS personalizado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Contenedor principal del juego -->
+    <div id="gameContainer" class="flex flex-col items-center justify-center w-full h-full">
+
+        <!-- Tarjeta de la pregunta inicial / mensaje final -->
+        <div id="questionCard" class="card">
+            <h1 id="questionText" class="text-3xl font-extrabold text-pink-600 mb-6">
+                ¿Me amas?
+            </h1>
+
+            <!-- Contenedor de los botones -->
+            <div id="buttonsContainer" class="flex justify-center space-x-4">
+                <button 
+                    id="btnSi"
+                    onclick="handleYes()"
+                    class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-150 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-300">
+                    Sí
+                </button>
+            </div>
+            
+            <!-- Mensaje de respuesta (inicialmente oculto) -->
+            <p id="answerMessage" class="mt-8 respuesta-si hidden">
+                <!-- Aquí irá el mensaje de "yo también te amo" -->
+            </p>
+        </div>
+
+        <!-- Botón "No" separado para que pueda ser posicionado absolutamente -->
+        <!-- La función moveNoButton() se llama en cada clic -->
+        <button id="btnNo" onclick="moveNoButton()">No</button>
+
+    </div>
+
+    <!-- 3. Enlace al archivo JavaScript al final del body (buena práctica) -->
+    <script src="script.js"></script>
+</body>
+</html>
